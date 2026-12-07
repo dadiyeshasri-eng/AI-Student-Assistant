@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>🎓 AI Assistant</h2>
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="#doubt">AI Doubt Solver</a>
+            <a href="#notes">Notes Generator</a>
+            <a href="#quiz">Quiz Generator</a>
+            <a href="#planner">Study Planner</a>
+        </nav>
+        <button type="button" onclick="testlogout()">Logout</button>
+    </aside>
+    <main class="main-content">
+        <header>
+            <div><h1>Welcome, <span id="studentName">Student</span>!</h1><p>Your personal learning space.</p></div>
+            <div class="profile">👤</div>
+        </header>
+        <section class="welcome-card"><h2>Learn Smarter with AI</h2><p>Ask questions, create notes and prepare for exams with your AI assistant.</p></section>
+        <h2 class="section-title">Your Learning Tools</h2>
+        <section class="tools">
+            <div class="tool-card" id="doubt"><div class="tool-icon">🤖</div><h3>AI Doubt Solver</h3><p>Get simple explanations for your questions.</p><button onclick="openFeature('doubt')">Explore</button></div>
+            <div class="tool-card" id="notes"><div class="tool-icon">📚</div><h3>Notes Generator</h3><p>Create short and easy study notes.</p><button onclick="openFeature('notes')">Explore</button></div>
+            <div class="tool-card" id="quiz"><div class="tool-icon">📝</div><h3>Quiz Generator</h3><p>Practice questions and test your knowledge.</p><button onclick="openFeature('quiz')">Explore</button></div>
+            <div class="tool-card" id="planner"><div class="tool-icon">📅</div><h3>Study Planner</h3><p>Organize your daily study schedule.</p><button onclick="openFeature('planner')">Explore</button></div>
+        </section>
+    </main>
+    <script src="dasboard.js"></script>
+</body>
+</html>

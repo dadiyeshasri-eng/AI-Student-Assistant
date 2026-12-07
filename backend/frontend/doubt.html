@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Doubt Solver</title>
+    <link rel="stylesheet" href="doubt.css">
+</head>
+<body>
+    <header class="topbar"><h2>🎓 AI Student Assistant</h2><a href="dashboard.html">← Dashboard</a></header>
+    <main class="chat-container">
+        <section class="chat-heading"><h1>AI Doubt Solver 🤖</h1><p>Ask your academic questions and learn with simple explanations.</p></section>
+        <div class="subject-section"><label for="subject">Choose Subject:</label><select id="subject"><option value="General">General</option><option value="Mathematics">Mathematics</option><option value="Artificial Intelligence">Artificial Intelligence</option><option value="Programming">Programming</option><option value="Chemistry">Chemistry</option><option value="Physics">Physics</option></select></div>
+        <section class="chat-box" id="chatBox"><div class="bot-message"><strong>AI Assistant</strong><p>Hello! Welcome to your AI Doubt Solver. What would you like to learn today?</p></div></section>
+        <form id="questionForm" class="question-form"><input type="text" id="questionInput" placeholder="Type your question here" required><button type="submit">Ask AI</button></form>
+        <button type="button" class="clear-btn" onclick="clearChat()">Clear Chat</button>
+    </main>
+    <script src="doubt.js"></script>
+</body>
+</html>
