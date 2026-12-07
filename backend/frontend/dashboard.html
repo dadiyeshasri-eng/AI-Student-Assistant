@@ -9,29 +9,231 @@
 <body>
     <aside class="sidebar">
         <h2>🎓 AI Assistant</h2>
-        <nav>
-            <a href="dashboard.html" class="active">Dashboard</a>
-            <a href="#doubt">AI Doubt Solver</a>
-            <a href="#notes">Notes Generator</a>
-            <a href="#quiz">Quiz Generator</a>
-            <a href="#planner">Study Planner</a>
+        <nav aria-label="Dashboard navigation">
+            <a href="#dashboard-top" class="active">Dashboard</a>
+            <a href="#study-chat">AI Study Chatbot</a>
+            <a href="#quiz-generator">AI Quiz Generator</a>
+            <a href="#study-schedule">Study Planner</a>
+            <a href="#notes-materials">Notes &amp; Materials</a>
+            <a href="#exam-assignments">Exams &amp; Assignments</a>
         </nav>
-        <button type="button" onclick="testlogout()">Logout</button>
+        <button type="button" onclick="logout()">Logout</button>
     </aside>
-    <main class="main-content">
-        <header>
-            <div><h1>Welcome, <span id="studentName">Student</span>!</h1><p>Your personal learning space.</p></div>
-            <div class="profile">👤</div>
+
+    <main class="main-content" id="dashboard-top">
+        <header class="page-header">
+            <div>
+                <h1>Welcome, <span id="studentName">Student</span>!</h1>
+                <p>Your personal learning space.</p>
+            </div>
+            <div class="profile" aria-hidden="true">👤</div>
         </header>
-        <section class="welcome-card"><h2>Learn Smarter with AI</h2><p>Ask questions, create notes and prepare for exams with your AI assistant.</p></section>
+
+        <section class="welcome-card">
+            <h2>Your studies, organized.</h2>
+            <p>Ask questions, plan your study time, save learning materials, and keep track of upcoming work.</p>
+        </section>
+
+        <section class="dashboard-stats" aria-label="Study overview">
+            <article class="stat-card">
+                <span class="stat-icon" aria-hidden="true">📅</span>
+                <div><p>Planned sessions</p><strong id="plannedSessionCount">0</strong></div>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon" aria-hidden="true">📝</span>
+                <div><p>Open assignments</p><strong id="openAssignmentCount">0</strong></div>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon" aria-hidden="true">🎯</span>
+                <div><p>Upcoming exams</p><strong id="upcomingExamCount">0</strong></div>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon" aria-hidden="true">📚</span>
+                <div><p>Saved materials</p><strong id="savedMaterialCount">0</strong></div>
+            </article>
+        </section>
+
         <h2 class="section-title">Your Learning Tools</h2>
-        <section class="tools">
-            <div class="tool-card" id="doubt"><div class="tool-icon">🤖</div><h3>AI Doubt Solver</h3><p>Get simple explanations for your questions.</p><button onclick="openFeature('doubt')">Explore</button></div>
-            <div class="tool-card" id="notes"><div class="tool-icon">📚</div><h3>Notes Generator</h3><p>Create short and easy study notes.</p><button onclick="openFeature('notes')">Explore</button></div>
-            <div class="tool-card" id="quiz"><div class="tool-icon">📝</div><h3>Quiz Generator</h3><p>Practice questions and test your knowledge.</p><button onclick="openFeature('quiz')">Explore</button></div>
-            <div class="tool-card" id="planner"><div class="tool-icon">📅</div><h3>Study Planner</h3><p>Organize your daily study schedule.</p><button onclick="openFeature('planner')">Explore</button></div>
+        <section class="tools" aria-label="Learning tools">
+            <article class="tool-card">
+                <div class="tool-icon" aria-hidden="true">🤖</div>
+                <h3>AI Study Chatbot</h3>
+                <p>Ask a study question and get a subject-based explanation.</p>
+                <button type="button" onclick="openFeature('chat')">Open chatbot</button>
+            </article>
+            <article class="tool-card">
+                <div class="tool-icon" aria-hidden="true">✅</div>
+                <h3>AI Quiz Generator</h3>
+                <p>Generate a short practice quiz by subject and check your answers.</p>
+                <button type="button" onclick="openFeature('quiz')">Create a quiz</button>
+            </article>
+            <article class="tool-card">
+                <div class="tool-icon" aria-hidden="true">📅</div>
+                <h3>Smart Study Planner</h3>
+                <p>Schedule study sessions and track what you have completed.</p>
+                <button type="button" onclick="openFeature('planner')">Plan study time</button>
+            </article>
+            <article class="tool-card">
+                <div class="tool-icon" aria-hidden="true">📚</div>
+                <h3>Notes &amp; Materials</h3>
+                <p>Save your own notes and links to useful study resources.</p>
+                <button type="button" onclick="openFeature('notes')">Open materials</button>
+            </article>
+            <article class="tool-card">
+                <div class="tool-icon" aria-hidden="true">🗓️</div>
+                <h3>Exams &amp; Assignments</h3>
+                <p>Keep due dates visible and mark work as complete.</p>
+                <button type="button" onclick="openFeature('assessments')">Track deadlines</button>
+            </article>
+        </section>
+
+        <section class="dashboard-section" id="study-chat">
+            <div class="section-heading">
+                <div>
+                    <h2>AI Study Chatbot</h2>
+                    <p>Choose a subject and ask a question. The current backend provides demo explanations.</p>
+                </div>
+            </div>
+            <label class="inline-field" for="chatSubject">
+                Subject
+                <select id="chatSubject">
+                    <option>General</option>
+                    <option>Mathematics</option>
+                    <option>Artificial Intelligence</option>
+                    <option>Programming</option>
+                    <option>Chemistry</option>
+                    <option>Physics</option>
+                </select>
+            </label>
+            <div id="chatBox" class="chat-box" aria-live="polite" aria-label="Chat messages">
+                <div class="bot-message">
+                    <strong>AI Assistant</strong>
+                    <p>Hi! What would you like to study today?</p>
+                </div>
+            </div>
+            <form id="chatForm" class="chat-form">
+                <label class="visually-hidden" for="chatQuestion">Your study question</label>
+                <input type="text" id="chatQuestion" maxlength="500" placeholder="Ask a study question..." required>
+                <button type="submit">Ask</button>
+            </form>
+            <button type="button" id="clearChat" class="secondary-button">Clear conversation</button>
+        </section>
+
+        <section class="dashboard-section" id="quiz-generator">
+            <div class="section-heading">
+                <div>
+                    <h2>AI Quiz Generator</h2>
+                    <p>Pick a subject to create a practice test. Demo mode uses built-in questions.</p>
+                </div>
+                <button type="button" id="generateQuiz" class="secondary-button">Generate another</button>
+            </div>
+            <div class="quiz-setup">
+                <label class="inline-field" for="quizSubject">
+                    Quiz subject
+                    <select id="quizSubject">
+                        <option>Mathematics</option>
+                        <option>Programming</option>
+                        <option>Science</option>
+                    </select>
+                </label>
+                <button type="button" id="startQuiz">Generate practice test</button>
+            </div>
+            <form id="quizForm" class="quiz-card">
+                <p id="quizProgress" class="quiz-progress">Choose a subject and generate a test to begin.</p>
+                <h3 id="quizQuestion"></h3>
+                <fieldset id="quizOptions" class="quiz-options">
+                    <legend class="visually-hidden">Choose an answer</legend>
+                </fieldset>
+                <p id="quizFeedback" class="status-message" aria-live="polite"></p>
+                <button type="submit" id="quizSubmit" hidden>Check answer</button>
+            </form>
+        </section>
+
+        <section class="dashboard-section" id="study-schedule">
+            <div class="section-heading">
+                <div>
+                    <h2>Smart Study Planner</h2>
+                    <p>Add study sessions to your schedule and mark them complete when finished.</p>
+                </div>
+            </div>
+            <form id="scheduleForm" class="entry-form">
+                <div class="form-grid schedule-fields">
+                    <label>Session or task
+                        <input type="text" id="scheduleTask" maxlength="100" placeholder="e.g. Review biology notes" required>
+                    </label>
+                    <label>Date
+                        <input type="date" id="scheduleDate" required>
+                    </label>
+                    <label>Time
+                        <input type="time" id="scheduleTime" required>
+                    </label>
+                </div>
+                <button type="submit">Add session</button>
+            </form>
+            <p id="scheduleMessage" class="status-message" aria-live="polite"></p>
+            <ul id="scheduleList" class="item-list" aria-label="Scheduled study sessions"></ul>
+        </section>
+
+        <section class="dashboard-section" id="notes-materials">
+            <div class="section-heading">
+                <div>
+                    <h2>Notes &amp; Study Materials</h2>
+                    <p>Keep personal notes and resource links together in one place.</p>
+                </div>
+            </div>
+            <form id="noteForm" class="entry-form">
+                <div class="form-grid">
+                    <label>Title
+                        <input type="text" id="noteTitle" maxlength="100" placeholder="e.g. Cell biology revision" required>
+                    </label>
+                    <label>Subject
+                        <input type="text" id="noteSubject" maxlength="60" placeholder="e.g. Biology" required>
+                    </label>
+                </div>
+                <label>Notes
+                    <textarea id="noteContent" rows="4" maxlength="5000" placeholder="Write or paste your study notes..." required></textarea>
+                </label>
+                <label>Resource link (optional)
+                    <input type="url" id="noteLink" maxlength="1000" placeholder="https://example.com/study-resource">
+                </label>
+                <button type="submit">Save material</button>
+            </form>
+            <p id="noteMessage" class="status-message" aria-live="polite"></p>
+            <ul id="noteList" class="item-list resource-list" aria-label="Saved notes and materials"></ul>
+        </section>
+
+        <section class="dashboard-section" id="exam-assignments">
+            <div class="section-heading">
+                <div>
+                    <h2>Exams &amp; Assignments</h2>
+                    <p>Record important deadlines and track completed assignments.</p>
+                </div>
+            </div>
+            <form id="assessmentForm" class="entry-form">
+                <div class="form-grid assessment-fields">
+                    <label>Title
+                        <input type="text" id="assessmentTitle" maxlength="100" placeholder="e.g. Chemistry midterm" required>
+                    </label>
+                    <label>Type
+                        <select id="assessmentType">
+                            <option value="assignment">Assignment</option>
+                            <option value="exam">Exam</option>
+                        </select>
+                    </label>
+                    <label>Subject
+                        <input type="text" id="assessmentSubject" maxlength="60" placeholder="e.g. Chemistry" required>
+                    </label>
+                    <label>Due date
+                        <input type="date" id="assessmentDate" required>
+                    </label>
+                </div>
+                <button type="submit">Add deadline</button>
+            </form>
+            <p id="assessmentMessage" class="status-message" aria-live="polite"></p>
+            <ul id="assessmentList" class="item-list" aria-label="Exams and assignments"></ul>
         </section>
     </main>
-    <script src="dasboard.js"></script>
+
+    <script src="dashboard.js"></script>
 </body>
 </html>
